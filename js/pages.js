@@ -27,11 +27,9 @@ for(let i=0;i<N;i++)cs.insertAdjacentHTML('beforeend','<div class="cd"><i class=
 let eg=0;$('#plate').onclick=()=>{if(++eg===5){eg=0;toast('Не торопись, сначала загадай желание 😉')}};
 act.innerHTML='<button class="btn" id="b1">Загадать желание</button>';
 $('#b1').onclick=()=>{wish.innerHTML='Закрой глаза и загадай желание… <span class="st">✦</span><span class="st">✦</span><span class="st">✦</span>';act.innerHTML='';embers.burst(40,innerWidth/2,innerHeight/2);
-setTimeout(()=>{wish.textContent='Желание загадано. Теперь задуй свечи!';act.innerHTML='<button class="btn" id="b2">Задуть свечи</button><button class="btn ghost" id="b3">🎤 Задуть голосом</button>';$('#b2').onclick=blow;$('#b3').onclick=mic},3800)};
+setTimeout(()=>{wish.textContent='Желание загадано. Теперь задуй свечи!';act.innerHTML='<button class="btn" id="b2">Задуть свечи</button>';$('#b2').onclick=blow},3800)};
 function blow(){if(blown)return;blown=true;act.innerHTML='';[...cs.children].forEach((c,i)=>setTimeout(()=>c.classList.add('out'),i*140));
 setTimeout(()=>{scene.classList.add('dark');wish.innerHTML='<b style="font-size:30px;color:#fff3c4">С днём рождения, папа! 🎉</b>';confetti();act.innerHTML='<a class="btn ghost" href="menu.html">← В меню</a>'},N*140+600)}
-async function mic(){try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),a=new(window.AudioContext||webkitAudioContext)(),an=a.createAnalyser();an.fftSize=512;a.createMediaStreamSource(s).connect(an);const d=new Uint8Array(an.fftSize);let hot=0;wish.textContent='Слушаю… дунь в микрофон!';
-(function l(){if(blown)return;an.getByteTimeDomainData(d);let m=0;for(const v of d)m=Math.max(m,Math.abs(v-128));hot=m>60?hot+1:0;if(hot>5){s.getTracks().forEach(t=>t.stop());a.close();blow();return}requestAnimationFrame(l)})()}catch(e){wish.textContent='Микрофон недоступен, просто нажми «Задуть свечи» 🙂'}}
 function confetti(){const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ecd88f','#d4af37','#fff3c4','#5b8cff','#ffffff'];let p=[];for(let i=0;i<160;i++)p.push({x:Math.random()*c.width,y:-Math.random()*c.height*.6,vy:2+Math.random()*3,vx:(Math.random()-.5)*2,r:Math.random()*6,s:3+Math.random()*5,c:cols[i%5]});
 (function f(){x.clearRect(0,0,c.width,c.height);p=p.filter(q=>{q.y+=q.vy;q.x+=q.vx+Math.sin(q.y*.03);q.r+=.1;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.scale(1,Math.cos(q.r));x.fillStyle=q.c;x.fillRect(-q.s,-q.s/2,q.s*2,q.s);x.restore();return q.y<c.height+20});if(p.length)requestAnimationFrame(f)})()}}
 
@@ -51,7 +49,7 @@ upd()}
 /* Шифр Цезаря: послание из прошлого */
 if(P==='cipher'){
 /* ✏️ Тайное послание: заглавные русские буквы, без знаков препинания */
-const MESSAGE='ПАПА ТЫ МОЙ ГЕРОЙ И ЛУЧШИЙ ДРУГ С ДНЁМ РОЖДЕНИЯ';
+const MESSAGE='ПАПА ТЫ МОЙ ГЕРОЙ И САМЫЙ ЛУЧШИЙ ПАПА НА СВЕТЕ С ДНЁМ РОЖДЕНИЯ';
 /* ✏️ Что откроется после расшифровки (любой текст) */
 const EXTRA='Ключ к шифру — число три. А ключ к моему сердцу у тебя был всегда.';
 const A='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ',KEY=3,n=A.length;let s=0;
