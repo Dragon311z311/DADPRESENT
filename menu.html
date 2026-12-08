@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c18">
+<title>Твой подарок</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-p="menu">
+<nav class="bar"><a class="back" href="start.html">← Назад</a></nav>
+<main class="wrap"><h2 id="ttl">Твой подарок</h2><p class="orn">✦ ✦ ✦</p>
+<p class="lead">Выбирай любой раздел, порядок не важен</p>
+<div class="cards">
+<a class="card" href="letter.html"><span class="ic">✉️</span><span><b>Письмо для тебя</b><small>Слова от сына</small></span></a>
+<a class="card" href="album.html"><span class="ic">🖼️</span><span><b>Наши воспоминания</b><small>8 фотографий</small></span></a>
+<a class="card" href="cake.html"><span class="ic">🎂</span><span><b>Задуй свечи</b><small>Загадай желание</small></span></a>
+<a class="card" href="history.html"><span class="ic">📜</span><span><b>Исторический архив</b><small id="fc">Удивительные факты</small></span></a>
+<a class="card" href="cipher.html"><span class="ic">⏳</span><span><b>Особенный сюрприз</b><small>Послание из прошлого</small></span></a>
+<a class="card last" href="final.html"><span class="ic">✦</span><span><b>Финальные слова</b><small>Самое главное</small></span></a>
+</div></main>
+<script src="js/facts.js"></script><script>document.getElementById('fc').textContent=FACTS.length+' удивительных фактов'</script>
+<script src="js/common.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
